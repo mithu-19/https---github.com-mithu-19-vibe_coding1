@@ -1,7 +1,6 @@
 'use client';
 
 import { useState } from 'react';
-import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import {
@@ -9,34 +8,47 @@ import {
   Film,
   Loader2,
   User,
+  Search,
   Sparkles,
   Wand2,
 } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
-import {
-  Form,
-  FormControl,
-  FormField,
-  FormItem,
-  FormLabel,
-  FormMessage,
-} from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
-import { Textarea } from '@/components/ui/textarea';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { useToast } from '@/hooks/use-toast';
 import { getRecommendationsAction } from '@/app/actions';
 import { Skeleton } from '@/components/ui/skeleton';
 
 const formSchema = z.object({
-  genres: z.string().min(2, { message: 'Please enter at least one genre.' }),
-  directors: z.string().optional(),
-  actors: z.string().optional(),
+  genres: z.array(z.string()),
+  directors: z.array(z.string()),
+  actors: z.array(z.string()),
   preferences: z.string().optional(),
 });
 
 type FormValues = z.infer<typeof formSchema>;
+
+const genres = [
+  'Action', 'Adventure', 'Animation', 'Biography', 'Comedy', 'Crime',
+  'Documentary', 'Drama', 'Family', 'Fantasy', 'History', 'Horror',
+  'Musical', 'Mystery', 'Romance', 'Sci-Fi', 'Sport', 'Thriller', 'War',
+  'Western', 'Dark Comedy',
+];
+
+const directors = [
+    'Christopher Nolan', 'Quentin Tarantino', 'Martin Scorsese', 'Stanley Kubrick',
+    'Alfred Hitchcock', 'Steven Spielberg', 'Coen Brothers', 'Paul Thomas Anderson',
+    'Wes Anderson', 'Denis Villeneuve', 'Guillermo del Toro', 'Jordan Peele',
+    'Greta Gerwig', 'Barry Jenkins', 'Chloé Zhao', 'Bong Joon-ho',
+];
+
+const actors = [
+    'Tom Hanks', 'Meryl Streep', 'Leonardo DiCaprio', 'Denzel Washington',
+    'Robert De Niro', 'Scarlett Johansson', 'Brad Pitt', 'Morgan Freeman',
+    'Viola Davis', 'Anthony Hopkins', 'Cate Blanchett', 'Joaquin Phoenix',
+    'Frances McDormand', 'Daniel Day-Lewis', 'Tilda Swinton', 'Samuel L. Jackson',
+];
 
 export function CineMatchForm() {
   const [recommendations, setRecommendations] = useState<string[]>([]);
@@ -44,23 +56,51 @@ export function CineMatchForm() {
   const { toast } = useToast();
 
   const form = useForm<FormValues>({
-    resolver: zodResolver(formSchema),
     defaultValues: {
-      genres: '',
-      directors: '',
-      actors: '',
+      genres: [],
+      directors: [],
+      actors: [],
       preferences: '',
     },
   });
 
-  async function onSubmit(values: FormValues) {
+  const { watch, setValue, getValues } = form;
+  const selectedGenres = watch('genres');
+  const selectedDirectors = watch('directors');
+  const selectedActors = watch('actors');
+
+  const toggleSelection = (
+    field: 'genres' | 'directors' | 'actors',
+    value: string
+  ) => {
+    const currentValues = getValues(field);
+    const newValues = currentValues.includes(value)
+      ? currentValues.filter((v) => v !== value)
+      : [...currentValues, value];
+    setValue(field, newValues, { shouldDirty: true });
+  };
+
+
+  async function onSubmit() {
     setIsLoading(true);
     setRecommendations([]);
 
+    const values = getValues();
+
+    if (values.genres.length === 0) {
+        toast({
+            variant: 'destructive',
+            title: 'Error',
+            description: 'Please select at least one genre.',
+        });
+        setIsLoading(false);
+        return;
+    }
+
     const result = await getRecommendationsAction({
-      genres: values.genres,
-      directors: values.directors || '',
-      actors: values.actors || '',
+      genres: values.genres.join(', '),
+      directors: values.directors.join(', '),
+      actors: values.actors.join(', '),
       preferences: values.preferences || '',
     });
 
@@ -68,6 +108,7 @@ export function CineMatchForm() {
 
     if (result.success && result.data) {
       setRecommendations(result.data);
+      window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
     } else {
       toast({
         variant: 'destructive',
@@ -78,112 +119,80 @@ export function CineMatchForm() {
   }
 
   return (
-    <>
-      <Card className="w-full border-primary/20 bg-card/50 shadow-lg">
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2 font-headline text-2xl">
-            <Wand2 className="text-primary" />
-            Tell Us What You Like
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          <Form {...form}>
-            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-              <FormField
-                control={form.control}
-                name="genres"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel className="flex items-center gap-2">
-                      <Clapperboard className="h-4 w-4" />
-                      Genres (required)
-                    </FormLabel>
-                    <FormControl>
-                      <Input
-                        placeholder="e.g., Sci-Fi, Comedy, Thriller"
-                        {...field}
-                      />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-                <FormField
-                  control={form.control}
-                  name="directors"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel className="flex items-center gap-2">
-                        <Film className="h-4 w-4" />
-                        Favorite Directors
-                      </FormLabel>
-                      <FormControl>
-                        <Input
-                          placeholder="e.g., Quentin Tarantino"
-                          {...field}
-                        />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-                <FormField
-                  control={form.control}
-                  name="actors"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel className="flex items-center gap-2">
-                        <User className="h-4 w-4" />
-                        Favorite Actors
-                      </FormLabel>
-                      <FormControl>
-                        <Input placeholder="e.g., Tom Hanks" {...field} />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-              </div>
-              <FormField
-                control={form.control}
-                name="preferences"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel className="flex items-center gap-2">
-                      <Sparkles className="h-4 w-4" />
-                      Other Preferences
-                    </FormLabel>
-                    <FormControl>
-                      <Textarea
-                        placeholder="e.g., mind-bending plots, beautiful cinematography, 90s movies"
-                        className="resize-none"
-                        {...field}
-                      />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <Button
-                type="submit"
-                disabled={isLoading}
-                className="!mt-8 w-full"
-                size="lg"
-              >
-                {isLoading ? (
-                  <>
-                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                    Generating...
-                  </>
-                ) : (
-                  'Get Recommendations'
-                )}
-              </Button>
-            </form>
-          </Form>
-        </CardContent>
-      </Card>
+    <div className="space-y-8">
+      <header className="space-y-4">
+        <h1 className="font-headline text-4xl font-bold tracking-tight md:text-5xl">
+          Films You've Loved
+        </h1>
+        <div className="relative">
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+          <Input placeholder="Search films to add to your favorites..." className="pl-10" />
+        </div>
+      </header>
+
+      <div className="space-y-4">
+        <h2 className="font-headline text-2xl font-bold">Favorite Genres</h2>
+        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-3">
+            {genres.map((genre) => (
+                <Button
+                    key={genre}
+                    variant={selectedGenres.includes(genre) ? 'default' : 'secondary'}
+                    onClick={() => toggleSelection('genres', genre)}
+                    className="justify-center"
+                >
+                    {genre}
+                </Button>
+            ))}
+        </div>
+      </div>
+      
+      <div className="space-y-4">
+        <h2 className="font-headline text-2xl font-bold">Favorite Directors</h2>
+        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-3">
+            {directors.map((director) => (
+                <Button
+                    key={director}
+                    variant={selectedDirectors.includes(director) ? 'default' : 'secondary'}
+                    onClick={() => toggleSelection('directors', director)}
+                    className="justify-center"
+                >
+                    {director}
+                </Button>
+            ))}
+        </div>
+      </div>
+
+      <div className="space-y-4">
+        <h2 className="font-headline text-2xl font-bold">Favorite Actors</h2>
+        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-3">
+            {actors.map((actor) => (
+                <Button
+                    key={actor}
+                    variant={selectedActors.includes(actor) ? 'default' : 'secondary'}
+                    onClick={() => toggleSelection('actors', actor)}
+                    className="justify-center"
+                >
+                    {actor}
+                </Button>
+            ))}
+        </div>
+      </div>
+      
+      <Button
+        onClick={onSubmit}
+        disabled={isLoading}
+        className="!mt-12 w-full"
+        size="lg"
+      >
+        {isLoading ? (
+          <>
+            <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+            Generating...
+          </>
+        ) : (
+          'Get Recommendations'
+        )}
+      </Button>
 
       {(isLoading || recommendations.length > 0) && (
         <div className="mt-8 w-full">
@@ -218,6 +227,6 @@ export function CineMatchForm() {
           </Card>
         </div>
       )}
-    </>
+    </div>
   );
 }
