@@ -11,6 +11,8 @@ import {
   Search,
   Sparkles,
   Wand2,
+  PlusCircle,
+  X,
 } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
@@ -19,6 +21,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { useToast } from '@/hooks/use-toast';
 import { getRecommendationsAction } from '@/app/actions';
 import { Skeleton } from '@/components/ui/skeleton';
+import { Badge } from '@/components/ui/badge';
 
 const formSchema = z.object({
   genres: z.array(z.string()),
@@ -29,31 +32,68 @@ const formSchema = z.object({
 
 type FormValues = z.infer<typeof formSchema>;
 
-const genres = [
+const initialGenres = [
   'Action', 'Adventure', 'Animation', 'Biography', 'Comedy', 'Crime',
   'Documentary', 'Drama', 'Family', 'Fantasy', 'History', 'Horror',
   'Musical', 'Mystery', 'Romance', 'Sci-Fi', 'Sport', 'Thriller', 'War',
   'Western', 'Dark Comedy',
 ];
 
-const directors = [
+const initialDirectors = [
     'Christopher Nolan', 'Quentin Tarantino', 'Martin Scorsese', 'Stanley Kubrick',
     'Alfred Hitchcock', 'Steven Spielberg', 'Coen Brothers', 'Paul Thomas Anderson',
     'Wes Anderson', 'Denis Villeneuve', 'Guillermo del Toro', 'Jordan Peele',
     'Greta Gerwig', 'Barry Jenkins', 'Chloé Zhao', 'Bong Joon-ho',
 ];
 
-const actors = [
+const initialActors = [
     'Tom Hanks', 'Meryl Streep', 'Leonardo DiCaprio', 'Denzel Washington',
     'Robert De Niro', 'Scarlett Johansson', 'Brad Pitt', 'Morgan Freeman',
     'Viola Davis', 'Anthony Hopkins', 'Cate Blanchett', 'Joaquin Phoenix',
     'Frances McDormand', 'Daniel Day-Lewis', 'Tilda Swinton', 'Samuel L. Jackson',
 ];
 
+const UserInput = ({
+  field,
+  onAdd,
+}: {
+  field: 'genres' | 'directors' | 'actors';
+  onAdd: (field: 'genres' | 'directors' | 'actors', value: string) => void;
+}) => {
+  const [value, setValue] = useState('');
+  const placeholder = `Add a custom ${field.slice(0, -1)}...`;
+
+  const handleAdd = () => {
+    if (value.trim()) {
+      onAdd(field, value.trim());
+      setValue('');
+    }
+  };
+
+  return (
+    <div className="flex gap-2">
+      <Input
+        placeholder={placeholder}
+        value={value}
+        onChange={(e) => setValue(e.target.value)}
+        onKeyDown={(e) => e.key === 'Enter' && handleAdd()}
+      />
+      <Button type="button" onClick={handleAdd} variant="secondary">
+        <PlusCircle className="mr-2" /> Add
+      </Button>
+    </div>
+  );
+};
+
+
 export function CineMatchForm() {
   const [recommendations, setRecommendations] = useState<string[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
+
+  const [genres, setGenres] = useState(initialGenres);
+  const [directors, setDirectors] = useState(initialDirectors);
+  const [actors, setActors] = useState(initialActors);
 
   const form = useForm<FormValues>({
     defaultValues: {
@@ -80,6 +120,18 @@ export function CineMatchForm() {
     setValue(field, newValues, { shouldDirty: true });
   };
 
+  const addCustomValue = (
+    field: 'genres' | 'directors' | 'actors',
+    value: string
+  ) => {
+    const currentValues = getValues(field);
+    if (!currentValues.includes(value)) {
+      setValue(field, [...currentValues, value], { shouldDirty: true });
+      if (field === 'genres' && !genres.includes(value)) setGenres(g => [...g, value]);
+      if (field === 'directors' && !directors.includes(value)) setDirectors(d => [...d, value]);
+      if (field === 'actors' && !actors.includes(value)) setActors(a => [...a, value]);
+    }
+  };
 
   async function onSubmit() {
     setIsLoading(true);
@@ -132,6 +184,7 @@ export function CineMatchForm() {
 
       <div className="space-y-4">
         <h2 className="font-headline text-2xl font-bold">Favorite Genres</h2>
+        <UserInput field="genres" onAdd={addCustomValue} />
         <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-3">
             {genres.map((genre) => (
                 <Button
@@ -148,6 +201,7 @@ export function CineMatchForm() {
       
       <div className="space-y-4">
         <h2 className="font-headline text-2xl font-bold">Favorite Directors</h2>
+        <UserInput field="directors" onAdd={addCustomValue} />
         <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-3">
             {directors.map((director) => (
                 <Button
@@ -164,6 +218,7 @@ export function CineMatchForm() {
 
       <div className="space-y-4">
         <h2 className="font-headline text-2xl font-bold">Favorite Actors</h2>
+        <UserInput field="actors" onAdd={addCustomValue} />
         <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-3">
             {actors.map((actor) => (
                 <Button
