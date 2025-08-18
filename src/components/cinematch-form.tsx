@@ -48,11 +48,26 @@ const initialDirectors = [
 ];
 
 const initialActors = [
-    'Kamal Hassan', 'Mammootty', 'Mohanlal', 'Tom Hanks', 'Vikram',
-    'Irfan Khan', 'Christian Bale', 'Ranbir Kapoor', 'Aamir Khan',
-    'Leonardo DiCaprio', 'Robert De Niro', 'Scarlett Johansson', 'Brad Pitt',
-    'Morgan Freeman', 'Joaquin Phoenix', 'Daniel Day-Lewis', 'Samuel L. Jackson',
+    'Kamal Hassan',
+    'Jackie Chan',
+    'Mammootty',
+    'Mohanlal',
+    'Tom Hanks',
+    'Vikram',
+    'Irfan Khan',
+    'Christian Bale',
+    'Ranbir Kapoor',
+    'Aamir Khan',
+    'Leonardo DiCaprio',
+    'Robert De Niro',
+    'Scarlett Johansson',
+    'Brad Pitt',
+    'Morgan Freeman',
+    'Joaquin Phoenix',
+    'Daniel Day-Lewis',
+    'Samuel L. Jackson',
     'Al Pacino',
+    'Tom Cruise',
 ];
 
 const UserInput = ({
