@@ -41,6 +41,8 @@ const prompt = ai.definePrompt({
   output: {schema: GenerateMovieRecommendationsOutputSchema},
   prompt: `You are a movie recommendation expert. Based on the user's preferences, you will recommend 5 movies.
 
+Return the recommendations in the required JSON format.
+
 Genres: {{{genres}}}
 Directors: {{{directors}}}
 Actors: {{{actors}}}
