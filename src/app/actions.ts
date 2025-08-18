@@ -3,11 +3,12 @@
 import {
   generateMovieRecommendations,
   type GenerateMovieRecommendationsInput,
+  type GenerateMovieRecommendationsOutput,
 } from '@/ai/flows/generate-movie-recommendations';
 
 export async function getRecommendationsAction(
   input: GenerateMovieRecommendationsInput
-) {
+): Promise<{ success: true, data: GenerateMovieRecommendationsOutput['recommendations'] } | { success: false, error: string }> {
   try {
     const result = await generateMovieRecommendations(input);
 

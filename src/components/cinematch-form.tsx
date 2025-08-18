@@ -17,12 +17,13 @@ import {
 
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { useToast } from '@/hooks/use-toast';
 import { getRecommendationsAction } from '@/app/actions';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Badge } from '@/components/ui/badge';
 import { Textarea } from '@/components/ui/textarea';
+import type { GenerateMovieRecommendationsOutput } from '@/ai/flows/generate-movie-recommendations';
 
 const formSchema = z.object({
   genres: z.array(z.string()),
@@ -32,6 +33,7 @@ const formSchema = z.object({
 });
 
 type FormValues = z.infer<typeof formSchema>;
+type Recommendation = GenerateMovieRecommendationsOutput['recommendations'][0];
 
 const initialGenres = [
   'Action', 'Adventure', 'Animation', 'Biography', 'Comedy', 'Crime',
@@ -105,7 +107,7 @@ const UserInput = ({
 
 
 export function CineMatchForm() {
-  const [recommendations, setRecommendations] = useState<string[]>([]);
+  const [recommendations, setRecommendations] = useState<Recommendation[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
 
@@ -277,35 +279,39 @@ export function CineMatchForm() {
 
       {(isLoading || recommendations.length > 0) && (
         <div className="mt-8 w-full">
-          <Card className="border-primary/20 bg-card/50 shadow-lg">
-            <CardHeader>
-              <CardTitle className="font-headline text-2xl text-primary">
-                Your CineMatches
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              {isLoading ? (
-                <div className="space-y-4">
-                  <Skeleton className="h-6 w-full" />
-                  <Skeleton className="h-6 w-5/6" />
-                  <Skeleton className="h-6 w-full" />
-                  <Skeleton className="h-6 w-4/6" />
-                  <Skeleton className="h-6 w-full" />
+            {isLoading ? (
+                <Card className="border-primary/20 bg-card/50 shadow-lg">
+                    <CardHeader>
+                        <CardTitle className="font-headline text-2xl text-primary">
+                        Your CineMatches
+                        </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                        <Skeleton className="h-6 w-full" />
+                        <Skeleton className="h-6 w-5/6" />
+                        <Skeleton className="h-6 w-full" />
+                        <Skeleton className="h-6 w-4/6" />
+                        <Skeleton className="h-6 w-full" />
+                    </CardContent>
+              </Card>
+            ) : (
+                <div className="space-y-6">
+                    <h3 className="font-headline text-2xl font-bold text-primary">Your CineMatches</h3>
+                    <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+                        {recommendations.map((rec, index) => (
+                            <Card key={index} className="flex flex-col">
+                                <CardHeader>
+                                    <CardTitle>{rec.title}</CardTitle>
+                                    <CardDescription>{rec.year}</CardDescription>
+                                </CardHeader>
+                                <CardContent className="flex-grow">
+                                    <p>{rec.description}</p>
+                                </CardContent>
+                            </Card>
+                        ))}
+                    </div>
                 </div>
-              ) : (
-                <ol className="list-inside list-decimal space-y-3 text-lg">
-                  {recommendations.map((rec, index) => (
-                    <li
-                      key={index}
-                      className="transition-colors hover:text-primary"
-                    >
-                      {rec.replace(/^\d+\.\s*/, '')}
-                    </li>
-                  ))}
-                </ol>
-              )}
-            </CardContent>
-          </Card>
+            )}
         </div>
       )}
     </div>
