@@ -35,11 +35,11 @@ type FormValues = z.infer<typeof formSchema>;
 type Recommendation = string;
 
 const initialGenres = [
-  'Action', 'Adventure', 'Animation', 'Biography', 'Comedy', 'Crime',
+  'Action', 'Adventure', 'Animation', 'Comedy', 'Crime',
   'Documentary', 'Drama', 'Family', 'Fantasy', 'History', 'Horror',
   'Musical', 'Mystery', 'Romance', 'Sci-Fi', 'Sport', 'Thriller', 'War',
   'Western', 'Dark Comedy', 'Dystopian Future', 'Court Drama', 'Found Footage',
-  'Gore', 'Neo-Noir',
+  'Gore', 'Neo-Noir', 'Biography',
 ];
 
 const initialDirectors = [
@@ -106,7 +106,7 @@ const UserInput = ({
 
 
 export function CineMatchForm() {
-  const [recommendations, setRecommendations] = useState<Recommendation>('');
+  const [recommendations, setRecommendations] = useState<Recommendation[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
 
@@ -154,7 +154,7 @@ export function CineMatchForm() {
 
   async function onSubmit() {
     setIsLoading(true);
-    setRecommendations('');
+    setRecommendations([]);
 
     const values = getValues();
 
@@ -178,7 +178,9 @@ export function CineMatchForm() {
     setIsLoading(false);
 
     if (result.success && result.data) {
-      setRecommendations(result.data);
+      // Split the numbered list into an array of strings
+      const recommendationList = result.data.split(/\d\.\s/).filter(Boolean);
+      setRecommendations(recommendationList);
       window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
     } else {
       toast({
@@ -276,7 +278,7 @@ export function CineMatchForm() {
         )}
       </Button>
 
-      {(isLoading || recommendations) && (
+      {(isLoading || recommendations.length > 0) && (
         <div className="mt-8 w-full">
             {isLoading ? (
                 <Card className="border-primary/20 bg-card/50 shadow-lg">
@@ -298,7 +300,11 @@ export function CineMatchForm() {
                     <h3 className="font-headline text-2xl font-bold text-primary">Your CineMatches</h3>
                     <Card className="flex flex-col">
                         <CardContent className="flex-grow pt-6">
-                            <pre className="whitespace-pre-wrap font-body">{recommendations}</pre>
+                            <ol className="list-decimal list-inside space-y-2 font-body">
+                                {recommendations.map((rec, index) => (
+                                    <li key={index}>{rec.trim()}</li>
+                                ))}
+                            </ol>
                         </CardContent>
                     </Card>
                 </div>
