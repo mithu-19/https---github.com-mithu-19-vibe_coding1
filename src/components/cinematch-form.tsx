@@ -22,6 +22,7 @@ import { useToast } from '@/hooks/use-toast';
 import { getRecommendationsAction } from '@/app/actions';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Badge } from '@/components/ui/badge';
+import { Textarea } from '@/components/ui/textarea';
 
 const formSchema = z.object({
   genres: z.array(z.string()),
@@ -104,7 +105,7 @@ export function CineMatchForm() {
     },
   });
 
-  const { watch, setValue, getValues } = form;
+  const { watch, setValue, getValues, register } = form;
   const selectedGenres = watch('genres');
   const selectedDirectors = watch('directors');
   const selectedActors = watch('actors');
@@ -231,6 +232,14 @@ export function CineMatchForm() {
                 </Button>
             ))}
         </div>
+      </div>
+
+      <div className="space-y-4">
+        <h2 className="font-headline text-2xl font-bold">Preferences</h2>
+        <Textarea
+          placeholder="Any other preferences? e.g. 'movies with a strong female lead', 'mind-bending plots'"
+          {...register('preferences')}
+        />
       </div>
       
       <Button
