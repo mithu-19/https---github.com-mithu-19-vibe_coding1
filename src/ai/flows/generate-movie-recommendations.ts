@@ -27,7 +27,7 @@ const GenerateMovieRecommendationsInputSchema = z.object({
 export type GenerateMovieRecommendationsInput = z.infer<typeof GenerateMovieRecommendationsInputSchema>;
 
 const GenerateMovieRecommendationsOutputSchema = z.object({
-  recommendations: z.string().describe('A numbered list of movie recommendations.'),
+  recommendations: z.string().describe('A numbered list of 5 movie recommendations.'),
 });
 export type GenerateMovieRecommendationsOutput = z.infer<typeof GenerateMovieRecommendationsOutputSchema>;
 

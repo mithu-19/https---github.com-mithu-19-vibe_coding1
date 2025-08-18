@@ -298,7 +298,7 @@ export function CineMatchForm() {
                     <h3 className="font-headline text-2xl font-bold text-primary">Your CineMatches</h3>
                     <Card className="flex flex-col">
                         <CardContent className="flex-grow pt-6">
-                            <p className="whitespace-pre-wrap">{recommendations}</p>
+                            <pre className="whitespace-pre-wrap font-body">{recommendations}</pre>
                         </CardContent>
                     </Card>
                 </div>
