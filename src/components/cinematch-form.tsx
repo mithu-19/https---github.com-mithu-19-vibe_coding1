@@ -38,7 +38,7 @@ const initialGenres = [
   'Documentary', 'Drama', 'Family', 'Fantasy', 'History', 'Horror',
   'Musical', 'Mystery', 'Romance', 'Sci-Fi', 'Sport', 'Thriller', 'War',
   'Western', 'Dark Comedy', 'Dystopian Future', 'Court Drama', 'Found Footage',
-  'Gore', 'Neo-Noir',
+  'Gore', 'Neo-Noir', 'Biography', 'Dystopian Future', 'Court Drama', 'Thriller', 'Found Footage', 'Gore', 'Neo-Noir',
 ];
 
 const initialDirectors = [
@@ -189,11 +189,11 @@ export function CineMatchForm() {
   }
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-8 text-left">
       <header className="space-y-4">
-        <h1 className="font-headline text-4xl font-bold tracking-tight md:text-5xl">
+        <h2 className="font-headline text-3xl font-bold tracking-tight md:text-4xl">
           Films You've Loved
-        </h1>
+        </h2>
         <div className="relative">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
           <Input placeholder="Search films to add to your favorites..." className="pl-10" />
@@ -201,7 +201,7 @@ export function CineMatchForm() {
       </header>
 
       <div className="space-y-4">
-        <h2 className="font-headline text-2xl font-bold">Favorite Genres</h2>
+        <h3 className="font-headline text-2xl font-bold">Favorite Genres</h3>
         <UserInput field="genres" onAdd={addCustomValue} />
         <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-3">
             {genres.map((genre) => (
@@ -218,7 +218,7 @@ export function CineMatchForm() {
       </div>
       
       <div className="space-y-4">
-        <h2 className="font-headline text-2xl font-bold">Favorite Directors</h2>
+        <h3 className="font-headline text-2xl font-bold">Favorite Directors</h3>
         <UserInput field="directors" onAdd={addCustomValue} />
         <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-3">
             {directors.map((director) => (
@@ -235,7 +235,7 @@ export function CineMatchForm() {
       </div>
 
       <div className="space-y-4">
-        <h2 className="font-headline text-2xl font-bold">Favorite Actors</h2>
+        <h3 className="font-headline text-2xl font-bold">Favorite Actors</h3>
         <UserInput field="actors" onAdd={addCustomValue} />
         <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-3">
             {actors.map((actor) => (
@@ -252,7 +252,7 @@ export function CineMatchForm() {
       </div>
 
       <div className="space-y-4">
-        <h2 className="font-headline text-2xl font-bold">Preferences</h2>
+        <h3 className="font-headline text-2xl font-bold">Preferences</h3>
         <Textarea
           placeholder="Any other preferences? e.g. 'movies with a strong female lead', 'mind-bending plots'"
           {...register('preferences')}
