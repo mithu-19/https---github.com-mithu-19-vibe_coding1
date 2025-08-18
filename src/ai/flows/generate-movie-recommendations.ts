@@ -27,11 +27,7 @@ const GenerateMovieRecommendationsInputSchema = z.object({
 export type GenerateMovieRecommendationsInput = z.infer<typeof GenerateMovieRecommendationsInputSchema>;
 
 const GenerateMovieRecommendationsOutputSchema = z.object({
-  recommendations: z.array(z.object({
-    title: z.string().describe('The title of the movie.'),
-    year: z.number().describe('The year the movie was released.'),
-    description: z.string().describe('A short description of the movie.'),
-  })).describe('The movie recommendations.'),
+  recommendations: z.string().describe('A numbered list of movie recommendations.'),
 });
 export type GenerateMovieRecommendationsOutput = z.infer<typeof GenerateMovieRecommendationsOutputSchema>;
 
@@ -50,7 +46,7 @@ Directors: {{{directors}}}
 Actors: {{{actors}}}
 Preferences: {{{preferences}}}
 
-For each movie, provide the title, year of release, and a short description.
+Provide the recommendations as a numbered list.
 `,
 });
 

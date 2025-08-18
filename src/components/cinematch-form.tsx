@@ -23,7 +23,6 @@ import { getRecommendationsAction } from '@/app/actions';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Badge } from '@/components/ui/badge';
 import { Textarea } from '@/components/ui/textarea';
-import type { GenerateMovieRecommendationsOutput } from '@/ai/flows/generate-movie-recommendations';
 
 const formSchema = z.object({
   genres: z.array(z.string()),
@@ -33,7 +32,7 @@ const formSchema = z.object({
 });
 
 type FormValues = z.infer<typeof formSchema>;
-type Recommendation = GenerateMovieRecommendationsOutput['recommendations'][0];
+type Recommendation = string;
 
 const initialGenres = [
   'Action', 'Adventure', 'Animation', 'Biography', 'Comedy', 'Crime',
@@ -107,7 +106,7 @@ const UserInput = ({
 
 
 export function CineMatchForm() {
-  const [recommendations, setRecommendations] = useState<Recommendation[]>([]);
+  const [recommendations, setRecommendations] = useState<Recommendation>('');
   const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
 
@@ -155,7 +154,7 @@ export function CineMatchForm() {
 
   async function onSubmit() {
     setIsLoading(true);
-    setRecommendations([]);
+    setRecommendations('');
 
     const values = getValues();
 
@@ -277,7 +276,7 @@ export function CineMatchForm() {
         )}
       </Button>
 
-      {(isLoading || recommendations.length > 0) && (
+      {(isLoading || recommendations) && (
         <div className="mt-8 w-full">
             {isLoading ? (
                 <Card className="border-primary/20 bg-card/50 shadow-lg">
@@ -297,19 +296,11 @@ export function CineMatchForm() {
             ) : (
                 <div className="space-y-6">
                     <h3 className="font-headline text-2xl font-bold text-primary">Your CineMatches</h3>
-                    <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-                        {recommendations.map((rec, index) => (
-                            <Card key={index} className="flex flex-col">
-                                <CardHeader>
-                                    <CardTitle>{rec.title}</CardTitle>
-                                    <CardDescription>{rec.year}</CardDescription>
-                                </CardHeader>
-                                <CardContent className="flex-grow">
-                                    <p>{rec.description}</p>
-                                </CardContent>
-                            </Card>
-                        ))}
-                    </div>
+                    <Card className="flex flex-col">
+                        <CardContent className="flex-grow pt-6">
+                            <p className="whitespace-pre-wrap">{recommendations}</p>
+                        </CardContent>
+                    </Card>
                 </div>
             )}
         </div>

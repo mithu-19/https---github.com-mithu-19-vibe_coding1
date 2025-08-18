@@ -12,7 +12,7 @@ export async function getRecommendationsAction(
   try {
     const result = await generateMovieRecommendations(input);
 
-    if (!result?.recommendations || result.recommendations.length === 0) {
+    if (!result?.recommendations) {
       return {
         success: false,
         error: 'Could not generate recommendations. The model returned no results.',
