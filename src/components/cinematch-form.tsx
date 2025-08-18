@@ -38,7 +38,7 @@ const initialGenres = [
   'Documentary', 'Drama', 'Family', 'Fantasy', 'History', 'Horror',
   'Musical', 'Mystery', 'Romance', 'Sci-Fi', 'Sport', 'Thriller', 'War',
   'Western', 'Dark Comedy', 'Dystopian Future', 'Court Drama', 'Found Footage',
-  'Gore', 'Neo-Noir', 'Biography', 'Dystopian Future', 'Court Drama', 'Thriller', 'Found Footage', 'Gore', 'Neo-Noir',
+  'Gore', 'Neo-Noir',
 ];
 
 const initialDirectors = [
