@@ -26,7 +26,6 @@ const GenerateMovieRecommendationsInputSchema = z.object({
 });
 export type GenerateMovieRecommendationsInput = z.infer<typeof GenerateMovieRecommendationsInputSchema>;
 
-// This remains the same as we will construct this object in the flow.
 const GenerateMovieRecommendationsOutputSchema = z.object({
   recommendations: z.string().describe('A numbered list of 5 movie recommendations.'),
 });
@@ -36,7 +35,6 @@ export async function generateMovieRecommendations(input: GenerateMovieRecommend
   return generateMovieRecommendationsFlow(input);
 }
 
-// The prompt is now simplified to ask for a plain text string.
 const prompt = ai.definePrompt({
   name: 'generateMovieRecommendationsPrompt',
   input: {schema: GenerateMovieRecommendationsInputSchema},
@@ -47,7 +45,7 @@ Directors: {{{directors}}}
 Actors: {{{actors}}}
 Preferences: {{{preferences}}}
 
-Provide the recommendations as a numbered list. Do not include any other text or formatting.`,
+Provide the recommendations as a numbered list. Do not include any other text or formatting. Your output should be a single block of text containing the numbered list.`,
 });
 
 const generateMovieRecommendationsFlow = ai.defineFlow(
@@ -57,11 +55,9 @@ const generateMovieRecommendationsFlow = ai.defineFlow(
     outputSchema: GenerateMovieRecommendationsOutputSchema,
   },
   async input => {
-    // We get the raw text from the AI.
-    const {text} = await prompt(input);
+    const result = await prompt(input);
+    const text = result.text;
 
-    // We then construct the expected output object.
-    // This is more robust than asking the AI to format the JSON.
     return {
       recommendations: text,
     };
