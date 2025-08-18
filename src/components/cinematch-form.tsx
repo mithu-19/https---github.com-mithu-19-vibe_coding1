@@ -41,10 +41,10 @@ const initialGenres = [
 ];
 
 const initialDirectors = [
-    'Christopher Nolan', 'Quentin Tarantino', 'Martin Scorsese', 'Stanley Kubrick',
-    'Alfred Hitchcock', 'Steven Spielberg', 'Coen Brothers', 'Paul Thomas Anderson',
-    'Wes Anderson', 'Denis Villeneuve', 'Guillermo del Toro', 'Jordan Peele',
-    'Greta Gerwig', 'Barry Jenkins', 'Chloé Zhao', 'Bong Joon-ho',
+    'Satyajit Ray', 'Mani Ratnam', 'Ram', 'Christopher Nolan', 'Quentin Tarantino',
+    'Martin Scorsese', 'Stanley Kubrick', 'Alfred Hitchcock', 'Steven Spielberg',
+    'Wes Anderson', 'Denis Villeneuve', 'Guillermo del Toro', 'Bong Joon-ho',
+    'David Lynch', 'Shankar', 'David Fincher',
 ];
 
 const initialActors = [
