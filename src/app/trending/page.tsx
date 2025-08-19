@@ -22,16 +22,18 @@ export default function TrendingPage() {
       </h1>
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
         {trendingMovies.map((movie) => (
-          <Card key={movie.title} className="overflow-hidden border-primary/20 bg-card/50 shadow-lg">
-            <CardContent className="p-0">
-              <Image
-                src={movie.image}
-                alt={`Poster for ${movie.title}`}
-                width={300}
-                height={450}
-                className="w-full h-auto object-cover"
-                data-ai-hint={movie.hint}
-              />
+          <Card key={movie.title} className="overflow-hidden border-primary/20 bg-card/50 shadow-lg flex flex-col">
+            <CardContent className="p-0 flex-grow">
+              <div className="aspect-[2/3] w-full">
+                <Image
+                  src={movie.image}
+                  alt={`Poster for ${movie.title}`}
+                  width={300}
+                  height={450}
+                  className="w-full h-full object-cover"
+                  data-ai-hint={movie.hint}
+                />
+              </div>
               <div className="p-4 text-left">
                 <p className="font-bold font-headline">{movie.title}</p>
                 <p className="text-sm text-muted-foreground">{movie.year}</p>
