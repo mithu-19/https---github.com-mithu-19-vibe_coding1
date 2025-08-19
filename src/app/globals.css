@@ -69,5 +69,9 @@ body {
   }
   body {
     @apply bg-background text-foreground;
+    background-image: url('https://preview.redd.it/4fxxbm4opjd31.jpg?width=1080&crop=smart&auto=webp&s=b1e7078fa299f42b17591afdf120f823ba7a7d97');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
   }
 }
