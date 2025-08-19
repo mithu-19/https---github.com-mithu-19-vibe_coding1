@@ -10,7 +10,7 @@ const trendingMovies = [
   { title: 'Superman', year: '2025', image: 'https://placehold.co/300x450.png', hint: 'action superhero' },
   { title: 'Blade', year: '2025', image: 'https://placehold.co/300x450.png', hint: 'action horror' },
   { title: 'Coolie', year: '2025', image: 'https://placehold.co/300x450.png', hint: 'action thriller' },
-  { title: 'War 2', year: '2025', image: 'https://placehold.co/300x450.png', hint: 'action thriller' },
+  { title: 'War 2', year: '2025', image: 'https://i.pinimg.com/736x/ca/c5/9e/cac59e4da04c33082848e1a2cb30c043.jpg', hint: 'action thriller' },
   { title: 'F1', year: '2025', image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQYM-n43PQtpAwELvfISM3H80EOtio20To2qA&s', hint: 'sports drama' },
 ];
 
