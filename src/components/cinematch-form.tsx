@@ -67,8 +67,8 @@ const initialActors = [
 ];
 
 const initialLanguages = [
-  'English', 'Spanish', 'French', 'German', 'Italian', 'Japanese', 
-  'Korean', 'Mandarin', 'Hindi', 'Tamil', 'Telugu', 'Russian', 
+  'Tamil', 'Telugu', 'Hindi', 'Malayalam', 'English', 'Spanish', 'French', 
+  'German', 'Italian', 'Japanese', 'Korean', 'Mandarin', 'Russian', 
   'Portuguese', 'Arabic', 'Cantonese', 'Swedish'
 ];
 
