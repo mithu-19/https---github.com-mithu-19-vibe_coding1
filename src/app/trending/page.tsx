@@ -4,14 +4,14 @@ import Image from 'next/image';
 const trendingMovies = [
   { title: 'Captain America: Brave New World', year: '2025', image: 'https://placehold.co/300x450.png', hint: 'action superhero' },
   { title: 'Fantastic Four', year: '2025', image: 'https://placehold.co/300x450.png', hint: 'action superhero' },
-  { title: 'Avatar 3', year: '2025', image: 'https://placehold.co/300x450.png', hint: 'sci-fi fantasy' },
-  { title: 'Mission: Impossible 8', year: '2025', image: 'https://placehold.co/300x450.png', hint: 'action thriller' },
   { title: 'Snow White', year: '2025', image: 'https://placehold.co/300x450.png', hint: 'fantasy musical' },
   { title: 'Elio', year: '2025', image: 'https://placehold.co/300x450.png', hint: 'animation adventure' },
   { title: 'How to Train Your Dragon', year: '2025', image: 'https://placehold.co/300x450.png', hint: 'fantasy adventure' },
-  { title: 'The Batman Part II', year: '2025', image: 'https://placehold.co/300x450.png', hint: 'crime superhero' },
   { title: 'Superman', year: '2025', image: 'https://placehold.co/300x450.png', hint: 'action superhero' },
   { title: 'Blade', year: '2025', image: 'https://placehold.co/300x450.png', hint: 'action horror' },
+  { title: 'Coolie', year: '2025', image: 'https://placehold.co/300x450.png', hint: 'action thriller' },
+  { title: 'War 2', year: '2025', image: 'https://placehold.co/300x450.png', hint: 'action thriller' },
+  { title: 'F1', year: '2025', image: 'https://placehold.co/300x450.png', hint: 'sports drama' },
 ];
 
 export default function TrendingPage() {
