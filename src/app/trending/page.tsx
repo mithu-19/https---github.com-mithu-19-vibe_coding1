@@ -2,16 +2,16 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import Image from 'next/image';
 
 const trendingMovies = [
-  { title: 'Dune: Part Two', year: '2024', image: 'https://placehold.co/300x450.png', hint: 'sci-fi desert' },
-  { title: 'The Holdovers', year: '2023', image: 'https://placehold.co/300x450.png', hint: 'drama comedy' },
-  { title: 'Oppenheimer', year: '2023', image: 'https://placehold.co/300x450.png', hint: 'biography history' },
-  { title: 'Past Lives', year: '2023', image: 'https://placehold.co/300x450.png', hint: 'romance drama' },
-  { title: 'Anatomy of a Fall', year: '2023', image: 'https://placehold.co/300x450.png', hint: 'crime thriller' },
-  { title: 'Poor Things', year: '2023', image: 'https://placehold.co/300x450.png', hint: 'sci-fi romance' },
-  { title: 'Killers of the Flower Moon', year: '2023', image: 'https://placehold.co/300x450.png', hint: 'crime drama' },
-  { title: 'Spider-Man: Across the Spider-Verse', year: '2023', image: 'https://placehold.co/300x450.png', hint: 'animation action' },
-  { title: 'Godzilla Minus One', year: '2023', image: 'https://placehold.co/300x450.png', hint: 'monster action' },
-  { title: 'The Zone of Interest', year: '2023', image: 'https://placehold.co/300x450.png', hint: 'history drama' },
+  { title: 'Joker: Folie à Deux', year: '2024', image: 'https://placehold.co/300x450.png', hint: 'musical thriller' },
+  { title: 'Gladiator 2', year: '2024', image: 'https://placehold.co/300x450.png', hint: 'action drama' },
+  { title: 'Wicked', year: '2024', image: 'https://placehold.co/300x450.png', hint: 'fantasy musical' },
+  { title: 'Mufasa: The Lion King', year: '2024', image: 'https://placehold.co/300x450.png', hint: 'animation adventure' },
+  { title: 'Captain America: Brave New World', year: '2025', image: 'https://placehold.co/300x450.png', hint: 'action superhero' },
+  { title: 'Venom: The Last Dance', year: '2024', image: 'https://placehold.co/300x450.png', hint: 'action sci-fi' },
+  { title: 'Beetlejuice Beetlejuice', year: '2024', image: 'https://placehold.co/300x450.png', hint: 'comedy fantasy' },
+  { title: 'The Lord of the Rings: The War of the Rohirrim', year: '2024', image: 'https://placehold.co/300x450.png', hint: 'animation fantasy' },
+  { title: 'A Real Pain', year: '2024', image: 'https://placehold.co/300x450.png', hint: 'comedy drama' },
+  { title: 'Twisters', year: '2024', image: 'https://placehold.co/300x450.png', hint: 'action disaster' },
 ];
 
 export default function TrendingPage() {
