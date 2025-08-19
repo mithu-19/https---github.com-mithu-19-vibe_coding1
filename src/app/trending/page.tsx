@@ -5,7 +5,7 @@ const trendingMovies = [
   { title: 'Captain America: Brave New World', year: '2025', image: 'https://miro.medium.com/v2/resize:fit:1400/0*4PnAjiB7dfuztlcd', hint: 'action superhero' },
   { title: 'Fantastic Four', year: '2025', image: 'https://m.media-amazon.com/images/M/MV5BOGM5MzA3MDAtYmEwMi00ZDNiLTg4MDgtMTZjOTc0ZGMyNTIwXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg', hint: 'action superhero' },
   { title: 'Snow White', year: '2025', image: 'https://placehold.co/300x450.png', hint: 'fantasy musical' },
-  { title: 'Elio', year: '2025', image: 'https://placehold.co/300x450.png', hint: 'animation adventure' },
+  { title: 'Elio', year: '2025', image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTLsqZKf9QyNvB9tAhtbUhB0nqgzjl81h06xA&s', hint: 'animation adventure' },
   { title: 'How to Train Your Dragon', year: '2025', image: 'https://placehold.co/300x450.png', hint: 'fantasy adventure' },
   { title: 'Superman', year: '2025', image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ2vX-H0eQy9VmpXj8RM8XJK-u2BvuONwRmVA&s', hint: 'action superhero' },
   { title: 'Blade', year: '2025', image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRdNmH94cab-4KLBjDMuTwqdUGJhXGCMh5V7w&s', hint: 'action horror' },
