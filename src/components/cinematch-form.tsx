@@ -4,25 +4,18 @@ import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import {
-  Clapperboard,
-  Film,
   Loader2,
-  User,
   Search,
-  Sparkles,
-  Wand2,
   PlusCircle,
-  X,
 } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import { getRecommendationsAction } from '@/app/actions';
 import { Skeleton } from '@/components/ui/skeleton';
-import { Badge } from '@/components/ui/badge';
-import { Textarea } from '@/components/ui/textarea';
 
 const formSchema = z.object({
   genres: z.array(z.string()),
@@ -43,33 +36,18 @@ const initialGenres = [
 ];
 
 const initialDirectors = [
-    'Satyajit Ray', 'Mani Ratnam', 'Ram', 'Christopher Nolan', 'Quentin Tarantino',
-    'Martin Scorsese', 'Stanley Kubrick', 'Alfred Hitchcock', 'Steven Spielberg',
-    'Wes Anderson', 'Denis Villeneuve', 'Guillermo del Toro', 'Bong Joon-ho',
-    'David Lynch', 'Shankar', 'David Fincher',
+  'Satyajit Ray', 'Mani Ratnam', 'Ram', 'Christopher Nolan', 'Quentin Tarantino',
+  'Martin Scorsese', 'Stanley Kubrick', 'Alfred Hitchcock', 'Steven Spielberg',
+  'Wes Anderson', 'Denis Villeneuve', 'Guillermo del Toro', 'Bong Joon-ho',
+  'David Lynch', 'Shankar', 'David Fincher',
 ];
 
 const initialActors = [
-    'Kamal Hassan',
-    'Jackie Chan',
-    'Mammootty',
-    'Mohanlal',
-    'Tom Hanks',
-    'Vikram',
-    'Irfan Khan',
-    'Christian Bale',
-    'Ranbir Kapoor',
-    'Aamir Khan',
-    'Leonardo DiCaprio',
-    'Robert De Niro',
-    'Scarlett Johansson',
-    'Brad Pitt',
-    'Morgan Freeman',
-    'Joaquin Phoenix',
-    'Daniel Day-Lewis',
-    'Samuel L. Jackson',
-    'Al Pacino',
-    'Tom Cruise',
+  'Kamal Hassan', 'Jackie Chan', 'Mammootty', 'Mohanlal', 'Tom Hanks',
+  'Vikram', 'Irfan Khan', 'Christian Bale', 'Ranbir Kapoor', 'Aamir Khan',
+  'Leonardo DiCaprio', 'Robert De Niro', 'Scarlett Johansson', 'Brad Pitt',
+  'Morgan Freeman', 'Joaquin Phoenix', 'Daniel Day-Lewis', 'Samuel L. Jackson',
+  'Al Pacino', 'Tom Cruise',
 ];
 
 const UserInput = ({
@@ -103,7 +81,6 @@ const UserInput = ({
     </div>
   );
 };
-
 
 export function CineMatchForm() {
   const [recommendations, setRecommendations] = useState<Recommendation[]>([]);
@@ -152,44 +129,55 @@ export function CineMatchForm() {
     }
   };
 
-  async function onSubmit() {
+  const onSubmit = async () => {
     setIsLoading(true);
     setRecommendations([]);
 
     const values = getValues();
 
     if (values.genres.length === 0) {
-        toast({
-            variant: 'destructive',
-            title: 'Error',
-            description: 'Please select at least one genre.',
-        });
-        setIsLoading(false);
-        return;
-    }
-
-    const result = await getRecommendationsAction({
-      genres: values.genres.join(', '),
-      directors: values.directors.join(', '),
-      actors: values.actors.join(', '),
-      preferences: values.preferences || '',
-    });
-
-    setIsLoading(false);
-
-    if (result.success && result.data) {
-      // Split the numbered list into an array of strings
-      const recommendationList = result.data.split(/\d\.\s/).filter(Boolean);
-      setRecommendations(recommendationList);
-      window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
-    } else {
       toast({
         variant: 'destructive',
         title: 'Error',
-        description: result.error,
+        description: 'Please select at least one genre.',
       });
+      setIsLoading(false);
+      return;
     }
-  }
+
+    try {
+      const result = await getRecommendationsAction({
+        genres: values.genres.join(', '),
+        directors: values.directors.join(', '),
+        actors: values.actors.join(', '),
+        preferences: values.preferences || '',
+      });
+
+      if (result.success && result.data) {
+        const rawText = result.data.recommendations;
+
+        // ✅ Improved splitting for numbered lists
+        const recommendationList = rawText.split(/\d+\.\s/).filter(Boolean);
+
+        setRecommendations(recommendationList);
+        window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+      } else {
+        toast({
+          variant: 'destructive',
+          title: 'Error',
+          description: result.error || 'Failed to fetch recommendations.',
+        });
+      }
+    } catch (err: any) {
+      toast({
+        variant: 'destructive',
+        title: 'Error',
+        description: err.message || 'Unexpected error while getting recommendations.',
+      });
+    } finally {
+      setIsLoading(false);
+    }
+  };
 
   return (
     <div className="space-y-8 text-left">
@@ -203,57 +191,61 @@ export function CineMatchForm() {
         </div>
       </header>
 
+      {/* Genres */}
       <div className="space-y-4">
         <h3 className="font-headline text-2xl font-bold">Favorite Genres</h3>
         <UserInput field="genres" onAdd={addCustomValue} />
         <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-3">
-            {genres.map((genre) => (
-                <Button
-                    key={genre}
-                    variant={selectedGenres.includes(genre) ? 'default' : 'secondary'}
-                    onClick={() => toggleSelection('genres', genre)}
-                    className="justify-center"
-                >
-                    {genre}
-                </Button>
-            ))}
+          {genres.map((genre) => (
+            <Button
+              key={genre}
+              variant={selectedGenres.includes(genre) ? 'default' : 'secondary'}
+              onClick={() => toggleSelection('genres', genre)}
+              className="justify-center"
+            >
+              {genre}
+            </Button>
+          ))}
         </div>
       </div>
-      
+
+      {/* Directors */}
       <div className="space-y-4">
         <h3 className="font-headline text-2xl font-bold">Favorite Directors</h3>
         <UserInput field="directors" onAdd={addCustomValue} />
         <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-3">
-            {directors.map((director) => (
-                <Button
-                    key={director}
-                    variant={selectedDirectors.includes(director) ? 'default' : 'secondary'}
-                    onClick={() => toggleSelection('directors', director)}
-                    className="justify-center"
-                >
-                    {director}
-                </Button>
-            ))}
+          {directors.map((director) => (
+            <Button
+              key={director}
+              variant={selectedDirectors.includes(director) ? 'default' : 'secondary'}
+              onClick={() => toggleSelection('directors', director)}
+              className="justify-center"
+            >
+              {director}
+            </Button>
+          ))}
         </div>
       </div>
 
+      {/* Actors */}
       <div className="space-y-4">
         <h3 className="font-headline text-2xl font-bold">Favorite Actors</h3>
         <UserInput field="actors" onAdd={addCustomValue} />
         <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-3">
-            {actors.map((actor) => (
-                <Button
-                    key={actor}
-                    variant={selectedActors.includes(actor) ? 'default' : 'secondary'}
-                    onClick={() => toggleSelection('actors', actor)}
-                    className="justify-center"
-                >
-                    {actor}
-                </Button>
-            ))}
+          {actors.map((actor) => (
+            <Button
+              key={actor}
+              variant={selectedActors.includes(actor) ? 'default' : 'secondary'}
+              onClick={() => toggleSelection('actors', actor)}
+              className="justify-center"
+            >
+              {actor}
+            </Button>
+          ))}
         </div>
       </div>
 
+      {/* Preferences */}
       <div className="space-y-4">
         <h3 className="font-headline text-2xl font-bold">Preferences</h3>
         <Textarea
@@ -261,7 +253,7 @@ export function CineMatchForm() {
           {...register('preferences')}
         />
       </div>
-      
+
       <Button
         onClick={onSubmit}
         disabled={isLoading}
@@ -270,7 +262,7 @@ export function CineMatchForm() {
       >
         {isLoading ? (
           <>
-            <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+            <Loader2 className="mr-2 h-5 w-5 animate-spin" />
             Generating...
           </>
         ) : (
@@ -280,35 +272,35 @@ export function CineMatchForm() {
 
       {(isLoading || recommendations.length > 0) && (
         <div className="mt-8 w-full">
-            {isLoading ? (
-                <Card className="border-primary/20 bg-card/50 shadow-lg">
-                    <CardHeader>
-                        <CardTitle className="font-headline text-2xl text-primary">
-                        Your CineMatches
-                        </CardTitle>
-                    </CardHeader>
-                    <CardContent className="space-y-4">
-                        <Skeleton className="h-6 w-full" />
-                        <Skeleton className="h-6 w-5/6" />
-                        <Skeleton className="h-6 w-full" />
-                        <Skeleton className="h-6 w-4/6" />
-                        <Skeleton className="h-6 w-full" />
-                    </CardContent>
+          {isLoading ? (
+            <Card className="border-primary/20 bg-card/50 shadow-lg">
+              <CardHeader>
+                <CardTitle className="font-headline text-2xl text-primary">
+                  Your CineMatches
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <Skeleton className="h-6 w-full" />
+                <Skeleton className="h-6 w-5/6" />
+                <Skeleton className="h-6 w-full" />
+                <Skeleton className="h-6 w-4/6" />
+                <Skeleton className="h-6 w-full" />
+              </CardContent>
+            </Card>
+          ) : (
+            <div className="space-y-6">
+              <h3 className="font-headline text-2xl font-bold text-primary">Your CineMatches</h3>
+              <Card className="flex flex-col">
+                <CardContent className="flex-grow pt-6">
+                  <ol className="list-decimal list-inside space-y-2 font-body">
+                    {recommendations.map((rec, index) => (
+                      <li key={index}>{rec.trim()}</li>
+                    ))}
+                  </ol>
+                </CardContent>
               </Card>
-            ) : (
-                <div className="space-y-6">
-                    <h3 className="font-headline text-2xl font-bold text-primary">Your CineMatches</h3>
-                    <Card className="flex flex-col">
-                        <CardContent className="flex-grow pt-6">
-                            <ol className="list-decimal list-inside space-y-2 font-body">
-                                {recommendations.map((rec, index) => (
-                                    <li key={index}>{rec.trim()}</li>
-                                ))}
-                            </ol>
-                        </CardContent>
-                    </Card>
-                </div>
-            )}
+            </div>
+          )}
         </div>
       )}
     </div>

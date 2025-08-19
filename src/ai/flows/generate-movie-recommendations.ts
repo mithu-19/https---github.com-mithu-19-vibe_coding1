@@ -1,29 +1,15 @@
 'use server';
-/**
- * @fileOverview A movie recommendation AI agent.
- *
- * - generateMovieRecommendations - A function that handles the movie recommendation generation process.
- * - GenerateMovieRecommendationsInput - The input type for the generateMovieRecommendations function.
- * - GenerateMovieRecommendationsOutput - The return type for the generateMovieRecommendations function.
- */
 
-import {ai} from '@/ai/genkit';
-import {z} from 'genkit';
+import { ai } from '@/ai/genkit';
+import { z } from 'genkit';
 
 const GenerateMovieRecommendationsInputSchema = z.object({
-  genres: z
-    .string()
-    .describe('The genres of movies the user likes, comma separated.'),
-  directors: z
-    .string()
-    .describe('The directors of movies the user likes, comma separated.'),
-  actors: z
-    .string()
-    .describe('The actors of movies the user likes, comma separated.'),
-  preferences: z
-    .string()
-    .describe('Any other preferences the user has, comma separated.'),
+  genres: z.string().describe('The genres of movies the user likes, comma separated.'),
+  directors: z.string().describe('The directors of movies the user likes, comma separated.'),
+  actors: z.string().describe('The actors of movies the user likes, comma separated.'),
+  preferences: z.string().optional().describe('Any other preferences the user has, optional.'),
 });
+
 export type GenerateMovieRecommendationsInput = z.infer<typeof GenerateMovieRecommendationsInputSchema>;
 
 const GenerateMovieRecommendationsOutputSchema = z.object({
@@ -31,35 +17,59 @@ const GenerateMovieRecommendationsOutputSchema = z.object({
 });
 export type GenerateMovieRecommendationsOutput = z.infer<typeof GenerateMovieRecommendationsOutputSchema>;
 
-export async function generateMovieRecommendations(input: GenerateMovieRecommendationsInput): Promise<GenerateMovieRecommendationsOutput> {
-  return generateMovieRecommendationsFlow(input);
+/**
+ * Main function that will be called by frontend (via Firebase or server route)
+ */
+export async function generateMovieRecommendations(
+  input: GenerateMovieRecommendationsInput
+): Promise<GenerateMovieRecommendationsOutput> {
+  try {
+    return await generateMovieRecommendationsFlow(input);
+  } catch (error: any) {
+    console.error('[AI ERROR]', error);
+    // Always return a safe object even if AI fails
+    return {
+      recommendations: '',
+    };
+  }
 }
 
+/** Define the AI prompt */
 const prompt = ai.definePrompt({
   name: 'generateMovieRecommendationsPrompt',
-  input: {schema: GenerateMovieRecommendationsInputSchema},
-  prompt: `You are a movie recommendation expert. Based on the user's preferences, you will recommend 5 movies.
+  input: { schema: GenerateMovieRecommendationsInputSchema },
+  output: { schema: GenerateMovieRecommendationsOutputSchema },
+  prompt: `You are a movie recommendation expert. Based on the user's preferences, recommend 5 movies.
 
 Genres: {{{genres}}}
 Directors: {{{directors}}}
 Actors: {{{actors}}}
 Preferences: {{{preferences}}}
 
-Provide the recommendations as a numbered list. Do not include any other text or formatting. Your output should be a single block of text containing the numbered list.`,
+Provide the recommendations as a numbered list. Do not include any other text or formatting. Return a single block of text containing the numbered list.`,
 });
 
+/** Define the AI flow */
 const generateMovieRecommendationsFlow = ai.defineFlow(
   {
     name: 'generateMovieRecommendationsFlow',
     inputSchema: GenerateMovieRecommendationsInputSchema,
     outputSchema: GenerateMovieRecommendationsOutputSchema,
   },
-  async input => {
-    const result = await prompt(input);
-    const text = result.text;
+  async (input) => {
+    try {
+      const result = await prompt(input);
+      // The output from the prompt is what we need.
+      const recommendationsText = result?.output?.recommendations ?? '';
 
-    return {
-      recommendations: text,
-    };
+      return {
+        recommendations: recommendationsText,
+      };
+    } catch (err) {
+      console.error('[AI FLOW ERROR]', err);
+      return {
+        recommendations: '',
+      };
+    }
   }
 );
