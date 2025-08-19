@@ -8,7 +8,7 @@ const trendingMovies = [
   { title: 'Elio', year: '2025', image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTLsqZKf9QyNvB9tAhtbUhB0nqgzjl81h06xA&s', hint: 'animation adventure' },
   { title: 'How to Train Your Dragon', year: '2025', image: 'https://placehold.co/300x450.png', hint: 'fantasy adventure' },
   { title: 'Superman', year: '2025', image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ2vX-H0eQy9VmpXj8RM8XJK-u2BvuONwRmVA&s', hint: 'action superhero' },
-  { title: 'Blade', year: '2025', image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRdNmH94cab-4KLBjDMuTwqdUGJhXGCMh5V7w&s', hint: 'action horror' },
+  { title: 'Blade', year: '2025', image: 'https://placehold.co/300x450.png', hint: 'action horror' },
   { title: 'Coolie', year: '2025', image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR2E3EleR3aCvN9BHqbobAM_-vHcjffdHiaBA&s', hint: 'action thriller' },
   { title: 'War 2', year: '2025', image: 'https://i.pinimg.com/736x/ca/c5/9e/cac59e4da04c33082848e1a2cb30c043.jpg', hint: 'action thriller' },
   { title: 'F1', year: '2025', image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQYM-n43PQtpAwELvfISM3H80EOtio20To2qA&s', hint: 'sports drama' },
