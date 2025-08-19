@@ -2,7 +2,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import Image from 'next/image';
 
 const trendingMovies = [
-  { title: 'Captain America: Brave New World', year: '2025', image: 'https://placehold.co/300x450.png', hint: 'action superhero' },
+  { title: 'Captain America: Brave New World', year: '2025', image: 'https://miro.medium.com/v2/resize:fit:1400/0*4PnAjiB7dfuztlcd', hint: 'action superhero' },
   { title: 'Fantastic Four', year: '2025', image: 'https://m.media-amazon.com/images/M/MV5BOGM5MzA3MDAtYmEwMi00ZDNiLTg4MDgtMTZjOTc0ZGMyNTIwXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg', hint: 'action superhero' },
   { title: 'Snow White', year: '2025', image: 'https://placehold.co/300x450.png', hint: 'fantasy musical' },
   { title: 'Elio', year: '2025', image: 'https://placehold.co/300x450.png', hint: 'animation adventure' },
