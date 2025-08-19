@@ -8,6 +8,7 @@ const GenerateMovieRecommendationsInputSchema = z.object({
   directors: z.string().describe('The directors of movies the user likes, comma separated.'),
   actors: z.string().describe('The actors of movies the user likes, comma separated.'),
   films: z.string().optional().describe('A list of favorite films the user likes, comma separated.'),
+  languages: z.string().optional().describe('The languages the user prefers, comma separated.'),
   preferences: z.string().optional().describe('Any other preferences the user has, optional.'),
 });
 
@@ -24,15 +25,7 @@ export type GenerateMovieRecommendationsOutput = z.infer<typeof GenerateMovieRec
 export async function generateMovieRecommendations(
   input: GenerateMovieRecommendationsInput
 ): Promise<GenerateMovieRecommendationsOutput> {
-  try {
-    return await generateMovieRecommendationsFlow(input);
-  } catch (error: any) {
-    console.error('[AI ERROR]', error);
-    // Always return a safe object even if AI fails
-    return {
-      recommendations: '',
-    };
-  }
+  return generateMovieRecommendationsFlow(input);
 }
 
 /** Define the AI prompt */
@@ -46,6 +39,7 @@ Genres: {{{genres}}}
 Directors: {{{directors}}}
 Actors: {{{actors}}}
 Favorite Films: {{{films}}}
+Languages: {{{languages}}}
 Preferences: {{{preferences}}}
 
 Provide the recommendations as a numbered list. Do not include any other text or formatting. Return a single block of text containing the numbered list.`,
@@ -59,19 +53,11 @@ const generateMovieRecommendationsFlow = ai.defineFlow(
     outputSchema: GenerateMovieRecommendationsOutputSchema,
   },
   async (input) => {
-    try {
-      const result = await prompt(input);
-      // The output from the prompt is what we need.
-      const recommendationsText = result?.output?.recommendations ?? '';
+    const result = await prompt(input);
+    const recommendations = result.output?.recommendations ?? '';
 
-      return {
-        recommendations: recommendationsText,
-      };
-    } catch (err) {
-      console.error('[AI FLOW ERROR]', err);
-      return {
-        recommendations: '',
-      };
-    }
+    return {
+      recommendations,
+    };
   }
 );

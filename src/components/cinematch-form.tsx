@@ -23,6 +23,7 @@ const formSchema = z.object({
   genres: z.array(z.string()),
   directors: z.array(z.string()),
   actors: z.array(z.string()),
+  languages: z.array(z.string()),
   preferences: z.string().optional(),
 });
 
@@ -65,12 +66,18 @@ const initialActors = [
   'Al Pacino', 'Tom Cruise',
 ];
 
+const initialLanguages = [
+  'English', 'Spanish', 'French', 'German', 'Italian', 'Japanese', 
+  'Korean', 'Mandarin', 'Hindi', 'Tamil', 'Telugu', 'Russian', 
+  'Portuguese', 'Arabic', 'Cantonese', 'Swedish'
+];
+
 const UserInput = ({
   field,
   onAdd,
 }: {
-  field: 'genres' | 'directors' | 'actors';
-  onAdd: (field: 'genres' | 'directors' | 'actors', value: string) => void;
+  field: 'genres' | 'directors' | 'actors' | 'languages';
+  onAdd: (field: 'genres' | 'directors' | 'actors' | 'languages', value: string) => void;
 }) => {
   const [value, setValue] = useState('');
   const placeholder = `Add a custom ${field.slice(0, -1)}...`;
@@ -105,6 +112,7 @@ export function CineMatchForm() {
   const [genres, setGenres] = useState(initialGenres);
   const [directors, setDirectors] = useState(initialDirectors);
   const [actors, setActors] = useState(initialActors);
+  const [languages, setLanguages] = useState(initialLanguages);
   const [filmSearch, setFilmSearch] = useState('');
 
   const form = useForm<FormValues>({
@@ -113,6 +121,7 @@ export function CineMatchForm() {
       genres: [],
       directors: [],
       actors: [],
+      languages: [],
       preferences: '',
     },
   });
@@ -122,6 +131,7 @@ export function CineMatchForm() {
   const selectedGenres = watch('genres');
   const selectedDirectors = watch('directors');
   const selectedActors = watch('actors');
+  const selectedLanguages = watch('languages');
 
   const filteredFilms = useMemo(() => {
     if (!filmSearch) return [];
@@ -132,7 +142,7 @@ export function CineMatchForm() {
   }, [filmSearch, selectedFilms]);
 
   const toggleSelection = (
-    field: 'films' | 'genres' | 'directors' | 'actors',
+    field: 'films' | 'genres' | 'directors' | 'actors' | 'languages',
     value: string
   ) => {
     const currentValues = getValues(field);
@@ -148,7 +158,7 @@ export function CineMatchForm() {
   }
 
   const addCustomValue = (
-    field: 'genres' | 'directors' | 'actors',
+    field: 'genres' | 'directors' | 'actors' | 'languages',
     value: string
   ) => {
     const currentValues = getValues(field);
@@ -157,6 +167,7 @@ export function CineMatchForm() {
       if (field === 'genres' && !genres.includes(value)) setGenres(g => [...g, value]);
       if (field === 'directors' && !directors.includes(value)) setDirectors(d => [...d, value]);
       if (field === 'actors' && !actors.includes(value)) setActors(a => [...a, value]);
+      if (field === 'languages' && !languages.includes(value)) setLanguages(l => [...l, value]);
     }
   };
 
@@ -182,6 +193,7 @@ export function CineMatchForm() {
         genres: values.genres.join(', '),
         directors: values.directors.join(', '),
         actors: values.actors.join(', '),
+        languages: values.languages.join(', '),
         preferences: values.preferences || '',
       });
 
@@ -300,6 +312,24 @@ export function CineMatchForm() {
               className="justify-center"
             >
               {actor}
+            </Button>
+          ))}
+        </div>
+      </div>
+
+      {/* Languages */}
+      <div className="space-y-4">
+        <h3 className="font-headline text-2xl font-bold">Favorite Languages</h3>
+        <UserInput field="languages" onAdd={addCustomValue} />
+        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-3">
+          {languages.map((language) => (
+            <Button
+              key={language}
+              variant={selectedLanguages.includes(language) ? 'default' : 'secondary'}
+              onClick={() => toggleSelection('languages', language)}
+              className="justify-center"
+            >
+              {language}
             </Button>
           ))}
         </div>
