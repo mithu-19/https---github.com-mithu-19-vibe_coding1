@@ -1,12 +1,13 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import {
   Loader2,
   Search,
   PlusCircle,
+  XCircle,
 } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
@@ -18,6 +19,7 @@ import { getRecommendationsAction } from '@/app/actions';
 import { Skeleton } from '@/components/ui/skeleton';
 
 const formSchema = z.object({
+  films: z.array(z.string()),
   genres: z.array(z.string()),
   directors: z.array(z.string()),
   actors: z.array(z.string()),
@@ -26,6 +28,19 @@ const formSchema = z.object({
 
 type FormValues = z.infer<typeof formSchema>;
 type Recommendation = string;
+
+// Predefined lists
+const allFilms = [
+  'The Godfather', 'The Shawshank Redemption', 'Pulp Fiction', 'Forrest Gump', 
+  'The Dark Knight', 'Fight Club', 'Inception', 'Goodfellas', 'The Matrix', 'Se7en',
+  'Parasite', 'Interstellar', 'The Silence of the Lambs', 'Saving Private Ryan',
+  'Spirited Away', 'The Green Mile', 'Léon: The Professional', 'Gladiator',
+  'American History X', 'The Departed', 'The Prestige', 'Whiplash', 'Casablanca',
+  'City of God', 'Psycho', 'Rear Window', 'Alien', 'Apocalypse Now', 'Blade Runner',
+  'Star Wars: Episode V - The Empire Strikes Back', 'The Shining', 'Dr. Strangelove',
+  '2001: A Space Odyssey', 'No Country for Old Men', 'There Will Be Blood',
+  'Eternal Sunshine of the Spotless Mind', 'Amélie', 'Oldboy', 'Citizen Kane'
+];
 
 const initialGenres = [
   'Action', 'Adventure', 'Animation', 'Comedy', 'Crime',
@@ -90,9 +105,11 @@ export function CineMatchForm() {
   const [genres, setGenres] = useState(initialGenres);
   const [directors, setDirectors] = useState(initialDirectors);
   const [actors, setActors] = useState(initialActors);
+  const [filmSearch, setFilmSearch] = useState('');
 
   const form = useForm<FormValues>({
     defaultValues: {
+      films: [],
       genres: [],
       directors: [],
       actors: [],
@@ -101,12 +118,21 @@ export function CineMatchForm() {
   });
 
   const { watch, setValue, getValues, register } = form;
+  const selectedFilms = watch('films');
   const selectedGenres = watch('genres');
   const selectedDirectors = watch('directors');
   const selectedActors = watch('actors');
 
+  const filteredFilms = useMemo(() => {
+    if (!filmSearch) return [];
+    return allFilms.filter(film => 
+      film.toLowerCase().includes(filmSearch.toLowerCase()) &&
+      !selectedFilms.includes(film)
+    ).slice(0, 5); // Limit results
+  }, [filmSearch, selectedFilms]);
+
   const toggleSelection = (
-    field: 'genres' | 'directors' | 'actors',
+    field: 'films' | 'genres' | 'directors' | 'actors',
     value: string
   ) => {
     const currentValues = getValues(field);
@@ -115,6 +141,11 @@ export function CineMatchForm() {
       : [...currentValues, value];
     setValue(field, newValues, { shouldDirty: true });
   };
+  
+  const addFilm = (film: string) => {
+    toggleSelection('films', film);
+    setFilmSearch('');
+  }
 
   const addCustomValue = (
     field: 'genres' | 'directors' | 'actors',
@@ -135,11 +166,11 @@ export function CineMatchForm() {
 
     const values = getValues();
 
-    if (values.genres.length === 0) {
+    if (values.genres.length === 0 && values.films.length === 0) {
       toast({
         variant: 'destructive',
         title: 'Error',
-        description: 'Please select at least one genre.',
+        description: 'Please select at least one genre or add a favorite film.',
       });
       setIsLoading(false);
       return;
@@ -147,6 +178,7 @@ export function CineMatchForm() {
 
     try {
       const result = await getRecommendationsAction({
+        films: values.films.join(', '),
         genres: values.genres.join(', '),
         directors: values.directors.join(', '),
         actors: values.actors.join(', '),
@@ -155,10 +187,7 @@ export function CineMatchForm() {
 
       if (result.success && result.data) {
         const rawText = result.data.recommendations;
-
-        // ✅ Improved splitting for numbered lists
         const recommendationList = rawText.split(/\d+\.\s/).filter(Boolean);
-
         setRecommendations(recommendationList);
         window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
       } else {
@@ -187,8 +216,39 @@ export function CineMatchForm() {
         </h2>
         <div className="relative">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-          <Input placeholder="Search films to add to your favorites..." className="pl-10" />
+          <Input 
+            placeholder="Search films to add to your favorites..." 
+            className="pl-10"
+            value={filmSearch}
+            onChange={(e) => setFilmSearch(e.target.value)}
+          />
+          {filteredFilms.length > 0 && (
+            <Card className="absolute z-10 w-full mt-2">
+              <CardContent className="p-2">
+                {filteredFilms.map(film => (
+                  <Button
+                    key={film}
+                    variant="ghost"
+                    className="w-full justify-start"
+                    onClick={() => addFilm(film)}
+                  >
+                    {film}
+                  </Button>
+                ))}
+              </CardContent>
+            </Card>
+          )}
         </div>
+        {selectedFilms.length > 0 && (
+          <div className="flex flex-wrap gap-2">
+            {selectedFilms.map(film => (
+              <Button key={film} variant="default" size="sm" onClick={() => toggleSelection('films', film)}>
+                {film}
+                <XCircle className="ml-2 h-4 w-4" />
+              </Button>
+            ))}
+          </div>
+        )}
       </header>
 
       {/* Genres */}

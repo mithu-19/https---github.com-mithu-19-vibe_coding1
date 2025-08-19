@@ -7,6 +7,7 @@ const GenerateMovieRecommendationsInputSchema = z.object({
   genres: z.string().describe('The genres of movies the user likes, comma separated.'),
   directors: z.string().describe('The directors of movies the user likes, comma separated.'),
   actors: z.string().describe('The actors of movies the user likes, comma separated.'),
+  films: z.string().optional().describe('A list of favorite films the user likes, comma separated.'),
   preferences: z.string().optional().describe('Any other preferences the user has, optional.'),
 });
 
@@ -44,6 +45,7 @@ const prompt = ai.definePrompt({
 Genres: {{{genres}}}
 Directors: {{{directors}}}
 Actors: {{{actors}}}
+Favorite Films: {{{films}}}
 Preferences: {{{preferences}}}
 
 Provide the recommendations as a numbered list. Do not include any other text or formatting. Return a single block of text containing the numbered list.`,
