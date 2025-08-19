@@ -2,23 +2,23 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import Image from 'next/image';
 
 const trendingMovies = [
-  { title: 'Joker: Folie à Deux', year: '2024', image: 'https://placehold.co/300x450.png', hint: 'musical thriller' },
-  { title: 'Gladiator 2', year: '2024', image: 'https://placehold.co/300x450.png', hint: 'action drama' },
-  { title: 'Wicked', year: '2024', image: 'https://placehold.co/300x450.png', hint: 'fantasy musical' },
-  { title: 'Mufasa: The Lion King', year: '2024', image: 'https://placehold.co/300x450.png', hint: 'animation adventure' },
   { title: 'Captain America: Brave New World', year: '2025', image: 'https://placehold.co/300x450.png', hint: 'action superhero' },
-  { title: 'Venom: The Last Dance', year: '2024', image: 'https://placehold.co/300x450.png', hint: 'action sci-fi' },
-  { title: 'Beetlejuice Beetlejuice', year: '2024', image: 'https://placehold.co/300x450.png', hint: 'comedy fantasy' },
-  { title: 'The Lord of the Rings: The War of the Rohirrim', year: '2024', image: 'https://placehold.co/300x450.png', hint: 'animation fantasy' },
-  { title: 'A Real Pain', year: '2024', image: 'https://placehold.co/300x450.png', hint: 'comedy drama' },
-  { title: 'Twisters', year: '2024', image: 'https://placehold.co/300x450.png', hint: 'action disaster' },
+  { title: 'Fantastic Four', year: '2025', image: 'https://placehold.co/300x450.png', hint: 'action superhero' },
+  { title: 'Avatar 3', year: '2025', image: 'https://placehold.co/300x450.png', hint: 'sci-fi fantasy' },
+  { title: 'Mission: Impossible 8', year: '2025', image: 'https://placehold.co/300x450.png', hint: 'action thriller' },
+  { title: 'Snow White', year: '2025', image: 'https://placehold.co/300x450.png', hint: 'fantasy musical' },
+  { title: 'Elio', year: '2025', image: 'https://placehold.co/300x450.png', hint: 'animation adventure' },
+  { title: 'How to Train Your Dragon', year: '2025', image: 'https://placehold.co/300x450.png', hint: 'fantasy adventure' },
+  { title: 'The Batman Part II', year: '2025', image: 'https://placehold.co/300x450.png', hint: 'crime superhero' },
+  { title: 'Superman', year: '2025', image: 'https://placehold.co/300x450.png', hint: 'action superhero' },
+  { title: 'Blade', year: '2025', image: 'https://placehold.co/300x450.png', hint: 'action horror' },
 ];
 
 export default function TrendingPage() {
   return (
     <div className="w-full max-w-6xl space-y-8 text-center">
       <h1 className="font-headline text-5xl font-bold tracking-tight md:text-6xl">
-        Recently Trending
+        Trending in 2025
       </h1>
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
         {trendingMovies.map((movie) => (
